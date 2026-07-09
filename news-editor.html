@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Редактор новостей — Hăsăd Iehuda</title>
+<style>
+  :root{
+    --navy: #16304f;
+    --navy-deep: #0e2038;
+    --gold: #c9973e;
+    --gold-light: #e8c07d;
+    --cream: #faf6ee;
+    --line: #e2dbc9;
+    --ink: #22303f;
+    --muted: #5c6b7a;
+  }
+  *, *::before, *::after{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1{ font-size: 26px; color: var(--navy-deep); margin: 0 0 6px; }
+  h2{ font-size: 18px; color: var(--navy-deep); margin: 0 0 14px; }
+  .lead{ color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+  .panel{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px -20px rgba(22,48,79,.25);
+  }
+  .row{ display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button, .file-btn{
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    cursor: pointer;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  button:hover{ transform: translateY(-1px); }
+  button.secondary{ background: transparent; color: var(--navy); }
+  button.danger{ background: #fff; color: #b3372c; border-color: #b3372c; }
+  button.small{ padding: 7px 14px; font-size: 13px; }
+  button:disabled{ opacity: .5; cursor: not-allowed; transform: none; }
+  input[type="file"]{ display: none; }
+
+  label{ display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin: 14px 0 6px; }
+  input[type="text"], input[type="date"], textarea{
+    width: 100%;
+    font: inherit;
+    font-size: 14.5px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--ink);
+    resize: vertical;
+  }
+  textarea{ min-height: 70px; }
+  textarea.long{ min-height: 130px; }
+  input:focus, textarea:focus{ outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,62,.2); }
+
+  .tabs{ display: flex; gap: 8px; margin-top: 18px; }
+  .tab-btn{
+    background: var(--cream);
+    color: var(--navy);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .tab-btn.is-active{ background: var(--navy); color: #fff; border-color: var(--navy); }
+  .lang-pane{ display: none; border: 1px dashed var(--line); border-radius: 10px; padding: 14px; margin-top: 10px; }
+  .lang-pane.is-active{ display: block; }
+
+  .img-preview{ display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  .img-preview img{ width: 90px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  .hint{ font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  .item-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: var(--cream);
+  }
+  .item-card__meta{ display: flex; flex-direction: column; gap: 2px; }
+  .item-card__date{ font-size: 12px; font-weight: 700; color: var(--gold); text-transform: uppercase; }
+  .item-card__title{ font-weight: 700; }
+  .item-card__actions{ display: flex; gap: 8px; flex-shrink: 0; }
+
+  .empty-state{ color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0; }
+
+  #formPanel{ display: none; }
+  #formPanel.is-open{ display: block; }
+
+  textarea#rawOutput{ min-height: 240px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+  .badge{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e9f5ec;
+    color: #2b7a4b;
+    margin-left: 8px;
+  }
+  .step-num{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-weight: 800;
+    font-size: 13px;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Редактор новостей сайта Hăsăd Iehuda</h1>
+  <p class="lead">Локальный инструмент — работает прямо в браузере, без интернета и без сервера. Ничего никуда не отправляется, вся работа происходит на вашем компьютере.</p>
+
+  <div class="panel">
+    <h2><span class="step-num">1</span>Загрузите текущий файл новостей</h2>
+    <p class="hint">Выберите файл <code>news-data.js</code> с вашего сайта (тот, что лежит рядом с index.html). Если новостей ещё нет — просто начните с пустого списка.</p>
+    <div class="row" style="margin-top:10px;">
+      <label class="file-btn" for="fileInput">Выбрать файл news-data.js</label>
+      <input type="file" id="fileInput" accept=".js,text/javascript">
+      <button type="button" class="secondary" id="startEmptyBtn">Начать с пустого списка</button>
+      <span id="loadStatus" class="badge" style="display:none;">Файл загружен</span>
+    </div>
+  </div>
+
+  <div class="panel" id="listPanel" style="display:none;">
+    <h2><span class="step-num">2</span>Новости <span id="itemCount"></span></h2>
+    <div id="itemsList"></div>
+    <div class="row" style="margin-top:16px;">
+      <button type="button" id="addBtn">+ Добавить новость</button>
+    </div>
+  </div>
+
+  <div class="panel" id="formPanel">
+    <h2 id="formTitle"><span class="step-num">+</span>Новая новость</h2>
+
+    <label>Дата публикации</label>
+    <input type="date" id="fieldDate">
+
+    <label>Фото (необязательно)</label>
+    <div class="row">
+      <label class="file-btn" for="fieldImage">Выбрать фото</label>
+      <input type="file" id="fieldImage" accept="image/*">
+      <button type="button" class="secondary small" id="clearImageBtn" style="display:none;">Убрать фото</button>
+    </div>
+    <div class="img-preview" id="imgPreview" style="display:none;">
+      <img id="imgPreviewTag" alt="">
+      <span class="hint">Фото будет встроено прямо в файл новостей. Старайтесь использовать некрупные фото (до ~500 КБ), чтобы сайт грузился быстро.</span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn is-active" data-tab="ru">Русский</button>
+      <button type="button" class="tab-btn" data-tab="ro">Română</button>
+      <button type="button" class="tab-btn" data-tab="en">English</button>
+    </div>
+
+    <div class="lang-pane is-active" data-pane="ru">
+      <label>Заголовок (RU)</label>
+      <input type="text" id="title_ru" placeholder="Например: Весенняя встреча «Кафе памяти»">
+      <label>Краткое описание (RU)</label>
+      <textarea id="excerpt_ru" placeholder="1–2 предложения для карточки новости"></textarea>
+      <label>Полный текст (RU)</label>
+      <textarea class="long" id="body_ru" placeholder="Полный текст новости"></textarea>
+    </div>
+    <div class="lang-pane" data-pane="ro">
+      <label>Titlu (RO)</label>
+      <input type="text" id="title_ro" placeholder="Ex: Întâlnirea de primăvară a Cafenelei Memoriei">
+      <label>Descriere scurtă (RO)</label>
+      <textarea id="excerpt_ro"></textarea>
+      <label>Text complet (RO)</label>
+      <textarea class="long" id="body_ro"></textarea>
+      <p class="hint">Если оставить пустым — на сайте для этого языка будет показан русский текст.</p>
+    </div>
+    <div class="lang-pane" data-pane="en">
+      <label>Title (EN)</label>
+      <input type="text" id="title_en" placeholder="E.g. Spring gathering at the Memory Café">
+      <label>Short excerpt (EN)</label>
+      <textarea id="excerpt_en"></textarea>
+      <label>Full text (EN)</label>
+      <textarea class="long" id="body_en"></textarea>
+      <p class="hint">Если оставить пустым — на сайте для этого языка будет показан русский текст.</p>
+    </div>
+
+    <div class="row" style="margin-top:20px;">
+      <button type="button" id="saveItemBtn">Сохранить новость</button>
+      <button type="button" class="secondary" id="cancelFormBtn">Отмена</button>
+    </div>
+  </div>
+
+  <div class="panel" id="downloadPanel" style="display:none;">
+    <h2><span class="step-num">3</span>Скачайте обновлённый файл</h2>
+    <p class="hint">Нажмите кнопку, скачается файл <code>news-data.js</code>. Загрузите его на хостинг через файловый менеджер/FTP, заменив старый файл рядом с index.html — новости обновятся на сайте.</p>
+    <div class="row" style="margin-top:12px;">
+      <button type="button" id="downloadBtn">⬇ Скачать news-data.js</button>
+      <button type="button" class="secondary" id="showRawBtn">Показать текст файла (скопировать вручную)</button>
+    </div>
+    <textarea id="rawOutput" style="display:none; margin-top:14px;" readonly></textarea>
+  </div>
+</div>
+
+<script>
+  let items = [];
+  let editingIndex = null; // null = добавление новой, число = редактирование существующей
+  let currentImageData = "";
+
+  const fileInput = document.getElementById('fileInput');
+  const startEmptyBtn = document.getElementById('startEmptyBtn');
+  const loadStatus = document.getElementById('loadStatus');
+  const listPanel = document.getElementById('listPanel');
+  const itemsList = document.getElementById('itemsList');
+  const itemCount = document.getElementById('itemCount');
+  const addBtn = document.getElementById('addBtn');
+  const formPanel = document.getElementById('formPanel');
+  const formTitle = document.getElementById('formTitle');
+  const downloadPanel = document.getElementById('downloadPanel');
+
+  function extractItemsFromText(text) {
+    const marker = 'NEWS_ITEMS';
+    const idx = text.indexOf(marker);
+    if (idx === -1) throw new Error('В файле не найден NEWS_ITEMS. Убедитесь, что вы выбрали правильный файл.');
+    const bracketStart = text.indexOf('[', idx);
+    const bracketEnd = text.lastIndexOf(']');
+    if (bracketStart === -1 || bracketEnd === -1 || bracketEnd < bracketStart) {
+      throw new Error('Не удалось прочитать список новостей из файла.');
+    }
+    const jsonStr = text.slice(bracketStart, bracketEnd + 1);
+    return JSON.parse(jsonStr);
+  }
+
+  function buildFileContent(list) {
+    const header = "/*\n" +
+      " * Новости сайта Hăsăd Iehuda.\n" +
+      " * Этот файл сгенерирован инструментом news-editor.html — редактировать\n" +
+      " * вручную не обязательно, проще снова открыть news-editor.html.\n" +
+      " */\n";
+    const sorted = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+    return header + "const NEWS_ITEMS = " + JSON.stringify(sorted, null, 2) + ";\n";
+  }
+
+  function downloadFile(filename, text) {
+    const blob = new Blob([text], { type: 'text/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function makeId(date) {
+    return (date || 'news') + '-' + Date.now();
+  }
+
+  function renderList() {
+    listPanel.style.display = items.length || itemsLoaded ? 'block' : 'none';
+    downloadPanel.style.display = itemsLoaded ? 'block' : 'none';
+    itemCount.textContent = '(' + items.length + ')';
+
+    if (items.length === 0) {
+      itemsList.innerHTML = '<p class="empty-state">Пока нет ни одной новости. Нажмите «Добавить новость».</p>';
+      return;
+    }
+
+    const sorted = [...items].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    itemsList.innerHTML = sorted.map(item => {
+      const realIndex = items.indexOf(item);
+      const title = (item.title && item.title.ru) || '(без заголовка)';
+      return `
+        <div class="item-card">
+          <div class="item-card__meta">
+            <span class="item-card__date">${item.date || '—'}</span>
+            <span class="item-card__title">${escapeHtml(title)}</span>
+          </div>
+          <div class="item-card__actions">
+            <button type="button" class="secondary small" data-edit="${realIndex}">Редактировать</button>
+            <button type="button" class="danger small" data-delete="${realIndex}">Удалить</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    itemsList.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => openForm(parseInt(btn.getAttribute('data-edit'), 10)));
+    });
+    itemsList.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.getAttribute('data-delete'), 10);
+        if (confirm('Удалить эту новость? Отменить это действие будет нельзя (пока вы не скачаете старый файл заново).')) {
+          items.splice(i, 1);
+          renderList();
+        }
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  let itemsLoaded = false;
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        items = extractItemsFromText(reader.result);
+        itemsLoaded = true;
+        loadStatus.style.display = 'inline-block';
+        loadStatus.textContent = 'Загружено новостей: ' + items.length;
+        renderList();
+      } catch (err) {
+        alert('Ошибка чтения файла: ' + err.message);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  startEmptyBtn.addEventListener('click', () => {
+    items = [];
+    itemsLoaded = true;
+    loadStatus.style.display = 'inline-block';
+    loadStatus.textContent = 'Начат пустой список';
+    renderList();
+  });
+
+  addBtn.addEventListener('click', () => openForm(null));
+
+  function openForm(index) {
+    editingIndex = index;
+    formTitle.innerHTML = index === null
+      ? '<span class="step-num">+</span>Новая новость'
+      : '<span class="step-num">✎</span>Редактирование новости';
+
+    const item = index === null ? null : items[index];
+
+    document.getElementById('fieldDate').value = item ? item.date : new Date().toISOString().slice(0, 10);
+    currentImageData = item && item.image ? item.image : '';
+    updateImagePreview();
+
+    ['ru', 'en', 'ro'].forEach(lang => {
+      document.getElementById('title_' + lang).value = item && item.title ? (item.title[lang] || '') : '';
+      document.getElementById('excerpt_' + lang).value = item && item.excerpt ? (item.excerpt[lang] || '') : '';
+      document.getElementById('body_' + lang).value = item && item.body ? (item.body[lang] || '') : '';
+    });
+
+    switchTab('ru');
+    formPanel.classList.add('is-open');
+    formPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateImagePreview() {
+    const preview = document.getElementById('imgPreview');
+    const tag = document.getElementById('imgPreviewTag');
+    const clearBtn = document.getElementById('clearImageBtn');
+    if (currentImageData) {
+      preview.style.display = 'flex';
+      tag.src = currentImageData;
+      clearBtn.style.display = 'inline-block';
+    } else {
+      preview.style.display = 'none';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  document.getElementById('fieldImage').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentImageData = reader.result;
+      updateImagePreview();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('clearImageBtn').addEventListener('click', () => {
+    currentImageData = '';
+    document.getElementById('fieldImage').value = '';
+    updateImagePreview();
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  function switchTab(lang) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === lang));
+    document.querySelectorAll('.lang-pane').forEach(p => p.classList.toggle('is-active', p.getAttribute('data-pane') === lang));
+  }
+
+  document.getElementById('cancelFormBtn').addEventListener('click', () => {
+    formPanel.classList.remove('is-open');
+  });
+
+  document.getElementById('saveItemBtn').addEventListener('click', () => {
+    const date = document.getElementById('fieldDate').value;
+    const titleRu = document.getElementById('title_ru').value.trim();
+    const excerptRu = document.getElementById('excerpt_ru').value.trim();
+    const bodyRu = document.getElementById('body_ru').value.trim();
+
+    if (!date) { alert('Укажите дату публикации.'); return; }
+    if (!titleRu || !excerptRu || !bodyRu) { alert('Заполните хотя бы русский заголовок, краткое описание и полный текст.'); return; }
+
+    const newItem = {
+      id: editingIndex !== null && items[editingIndex] ? items[editingIndex].id : makeId(date),
+      date: date,
+      image: currentImageData,
+      title: {
+        ru: titleRu,
+        en: document.getElementById('title_en').value.trim(),
+        ro: document.getElementById('title_ro').value.trim()
+      },
+      excerpt: {
+        ru: excerptRu,
+        en: document.getElementById('excerpt_en').value.trim(),
+        ro: document.getElementById('excerpt_ro').value.trim()
+      },
+      body: {
+        ru: bodyRu,
+        en: document.getElementById('body_en').value.trim(),
+        ro: document.getElementById('body_ro').value.trim()
+      }
+    };
+
+    if (editingIndex === null) {
+      items.push(newItem);
+    } else {
+      items[editingIndex] = newItem;
+    }
+
+    formPanel.classList.remove('is-open');
+    renderList();
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    downloadFile('news-data.js', buildFileContent(items));
+  });
+
+  document.getElementById('showRawBtn').addEventListener('click', () => {
+    const raw = document.getElementById('rawOutput');
+    raw.style.display = raw.style.display === 'none' ? 'block' : 'none';
+    raw.value = buildFileContent(items);
+    if (raw.style.display === 'block') { raw.focus(); raw.select(); }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta_title">Hăsăd Iehuda — Еврейский Благотворительный Центр</title>
+<meta name="description" data-i18n-content="meta_description" content="Фонд Еврейский Благотворительный Центр «Хэсэд Иегуда» — 30 лет заботы о людях. Уход на дому, дневной центр, поддержка пожилых людей в Республике Молдова.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contacts">
+      <a href="tel:+37369148411">+373 691 48 411</a>
+      <span class="dot"></span>
+      <a href="mailto:office_hesed@jewish.md">office_hesed@jewish.md</a>
+    </div>
+    <div class="topbar__lang" id="langSwitch">
+      <button type="button" class="lang" data-lang="ru">RU</button>
+      <button type="button" class="lang" data-lang="ro">RO</button>
+      <button type="button" class="lang" data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="images/logo-navy.png" alt="" class="brand__mark-img" onerror="this.closest('.brand__mark').classList.add('no-logo')">
+        <svg class="brand__mark-fallback" viewBox="0 0 48 48" width="34" height="34">
+          <polygon points="24,4 41,34 7,34" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="24,44 7,14 41,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>Hăsăd Iehuda</strong>
+        <small data-i18n="brand_tagline">Centrul Evreiesc de Binefacere</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#about" class="nav__link" data-i18n="nav_about">О нас</a>
+      <a href="#services" class="nav__link" data-i18n="nav_services">Услуги</a>
+      <a href="#projects" class="nav__link" data-i18n="nav_projects">Проекты</a>
+      <a href="news.html" class="nav__link" data-i18n="nav_news">Новости</a>
+      <a href="help.html" class="nav__link" data-i18n="nav_help">Как помочь</a>
+      <a href="#contacts" class="nav__link" data-i18n="nav_contacts">Контакты</a>
+    </nav>
+
+    <a href="#contacts" class="btn btn--primary header__cta" data-i18n="header_cta">Связаться</a>
+
+    <button class="burger" id="burger" data-i18n-aria="burger_aria" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-i18n="nav_about">О нас</a>
+  <a href="#services" data-i18n="nav_services">Услуги</a>
+  <a href="#projects" data-i18n="nav_projects">Проекты</a>
+  <a href="news.html" data-i18n="nav_news">Новости</a>
+  <a href="help.html" data-i18n="nav_help">Как помочь</a>
+  <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+  <a href="#contacts" class="btn btn--primary" data-i18n="header_cta">Связаться</a>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <img src="images/hero.jpg" alt="" class="hero__photo-src" onerror="this.closest('.hero').classList.add('no-hero-photo')">
+    <div class="hero__photo" aria-hidden="true"></div>
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow reveal" data-i18n="org_full_name">Фонд Еврейский Благотворительный Центр «Хэсэд Иегуда»</p>
+      <h1 class="reveal" data-i18n-html="hero_title_html">30 лет заботы<br>о людях</h1>
+      <p class="hero__lead reveal" data-i18n="hero_lead">Тысячи историй поддержки и доверия — уход на дому, дневной центр
+        и программы для пожилых людей и людей с ограниченными возможностями по всей Молдове.</p>
+
+      <div class="hero__actions reveal">
+        <a href="#services" class="btn btn--primary" data-i18n="hero_cta_services">Наши услуги</a>
+        <a href="#about" class="btn btn--ghost" data-i18n="hero_cta_about">Узнать больше</a>
+      </div>
+
+      <ul class="hero__features reveal">
+        <li>
+          <span class="hero__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 11L12 3l9 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v10h14V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span data-i18n="hero_feature1">Уход на дому и помощь в быту</span>
+        </li>
+        <li>
+          <span class="hero__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 8.6 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.2.9-1.1 2.3-2.2 4.3-2.2 3.6 0 5.4 3.6 3.7 7.5C19 16.65 12 21 12 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span data-i18n="hero_feature2">Забота и профессиональный уход</span>
+        </li>
+        <li>
+          <span class="hero__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span data-i18n="hero_feature3">Индивидуальный подход</span>
+        </li>
+        <li>
+          <span class="hero__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 15.3 6.8 18.2l1-5.9L3.5 8.2l5.9-.8L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span data-i18n="hero_feature4">Сертифицированные специалисты</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats__inner">
+      <div class="stat reveal">
+        <span class="stat__num">30+</span>
+        <span class="stat__label" data-i18n="stat1_label">лет работы</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">13 904</span>
+        <span class="stat__label" data-i18n="stat2_label">бенефициаров на территории Республики Молдова</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">39 011</span>
+        <span class="stat__label" data-i18n="stat3_label">проведённых образовательно-культурных мероприятий</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">589 974</span>
+        <span class="stat__label" data-i18n="stat4_label">выдач гуманитарной помощи</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">135 499 891</span>
+        <span class="stat__label" data-i18n="stat5_label">профессиональных услуг ухода на дому</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">540+</span>
+        <span class="stat__label" data-i18n="stat6_label">участников проекта «Давай подключимся»</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat__num">2</span>
+        <span class="stat__label" data-i18n="stat7_label">аккредитованные службы</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container about__grid">
+      <div class="about__media reveal">
+        <div class="about__photo about__photo--1">
+          <img src="images/about-1.jpg" data-i18n-alt="about_photo1_alt" alt="Сотрудники и подопечные фонда Хэсэд Иегуда" onerror="this.parentElement.classList.add('no-photo')">
+        </div>
+        <div class="about__photo about__photo--2">
+          <img src="images/about-2.jpg" data-i18n-alt="about_photo2_alt" alt="Дневной центр фонда Хэсэд Иегуда" onerror="this.parentElement.classList.add('no-photo')">
+        </div>
+        <div class="about__badge">
+          <strong data-i18n="about_badge_years">С 1996</strong>
+          <span data-i18n="about_badge_text">года помогаем людям</span>
+        </div>
+      </div>
+
+      <div class="about__content reveal">
+        <p class="section__eyebrow" data-i18n="about_eyebrow">О нас</p>
+        <h2 class="section__title" data-i18n="about_title">Фонд, которому доверяют три десятилетия</h2>
+        <p data-i18n="about_p1">Фонд «Еврейский Благотворительный Центр "Хэсэд Иегуда"» — неправительственная организация,
+          основанная в 1996 году. Центр оказывает комплексную помощь пожилым людям, людям с ограниченными
+          возможностями и их семьям по всей Республике Молдова, вне зависимости от национальности и
+          вероисповедания.</p>
+        <p data-i18n="about_p2">Организация зарегистрирована в Министерстве юстиции 10.11.2004 и имеет статус общественно
+          полезной (некоммерческой) на период 2022–2027 гг. Две службы — Дневной центр (с 27.03.2025) и
+          служба «Уход на дому» (с 08.02.2024) — имеют сертификат о государственной аккредитации.</p>
+
+        <div class="about__timeline">
+          <div class="timeline__item">
+            <span class="timeline__year">2015</span>
+            <p data-i18n-html="about_timeline1_text_html">Сотрудничество с <strong>WJR (World Jewish Relief)</strong> в рамках проекта Active Ageing
+              Moldova, ассоциированное членство в <strong>Alzheimer Disease International</strong>.</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year">2016–2019</span>
+            <p data-i18n="about_timeline2_text">Участие в рабочей группе Министерства труда и социальной защиты РМ по подготовке изменений
+              в Закон о «Службе ухода на дому».</p>
+          </div>
+          <div class="timeline__item">
+            <span class="timeline__year" data-i18n="about_timeline3_year">Сегодня</span>
+            <p data-i18n="about_timeline3_text">Развитие направления по уходу за людьми с деменцией, обучение патронажных работников и
+              руководителей социальных служб муниципии Кишинэу.</p>
+          </div>
+        </div>
+
+        <p class="about__mission" data-i18n="about_mission">Миссия фонда — улучшение качества жизни уязвимых категорий населения,
+          развитие социальных услуг, продвижение инклюзии и профилактика социальной изоляции.</p>
+        <a href="team.html" class="btn btn--dark about__team-link" data-i18n="about_team_cta">Наша команда →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--center" data-i18n="services_eyebrow">Наши услуги</p>
+      <h2 class="section__title section__title--center" data-i18n="services_title">Как мы помогаем</h2>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 8.6 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.2.9-1.1 2.3-2.2 4.3-2.2 3.6 0 5.4 3.6 3.7 7.5C19 16.65 12 21 12 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-i18n="service1_title">Профессиональный уход за пожилыми</h3>
+          <p data-i18n="service1_text">С возрастом близким нужна особая забота. Если вы не можете быть рядом — помогут наши специалисты: уход на дому, помощь в быту и контроль здоровья, с индивидуальным подходом и полной прозрачностью.</p>
+          <ul class="card__list">
+            <li data-i18n="service1_list1">Социальный уход на дому</li>
+            <li data-i18n="service1_list2">Психологическая поддержка</li>
+            <li data-i18n="service1_list3">Помощь в бытовых делах</li>
+            <li data-i18n="service1_list4">Мониторинг состояния здоровья</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="service2_title">Дневной центр</h3>
+          <p data-i18n="service2_text">С 2000 года в Хэсэде работает первый в Молдове инклюзивный Дневной центр для маломобильных людей — с культурными, образовательными и реабилитационными программами и заботой на всех уровнях: социальном, физическом и эмоциональном.</p>
+          <ul class="card__list">
+            <li data-i18n="service2_list1">Социализация и клубы по интересам</li>
+            <li data-i18n="service2_list2">Тренировка памяти, внимания и моторики</li>
+            <li data-i18n="service2_list3">Физическая активность для долголетия</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 21h16M6 21V10l6-5 6 5v11M10 21v-6h4v6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-i18n="service3_title">Материальные программы</h3>
+          <p data-i18n="service3_text">Своевременная материальная поддержка помогает людям в трудной ситуации сохранить здоровье, достоинство и уверенность. Все решения принимаются прозрачно, по критериям нуждаемости.</p>
+          <ul class="card__list">
+            <li data-i18n="service3_list1">Покупка продуктов питания</li>
+            <li data-i18n="service3_list2">Помощь в приобретении лекарств</li>
+            <li data-i18n="service3_list3">Адресная помощь в чрезвычайных ситуациях</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20 7h-3V5a2 2 0 00-2-2H9a2 2 0 00-2 2v2H4a1 1 0 00-1 1v11a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1zM9 5h6v2H9V5z" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3 data-i18n="service4_title">Благотворительная и гуманитарная помощь</h3>
+          <p data-i18n="service4_text">Поддерживаем людей в кризисной ситуации самым необходимым — чтобы вовремя подарить им чувство заботы, безопасности и уверенности в завтрашнем дне.</p>
+          <ul class="card__list">
+            <li data-i18n="service4_list1">Праздничные продуктовые наборы</li>
+            <li data-i18n="service4_list2">Средства гигиены</li>
+            <li data-i18n="service4_list3">Сезонная помощь (одежда, обувь, обогреватели)</li>
+            <li data-i18n="service4_list4">Бытовая техника и школьные наборы</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-i18n="service5_title">Забота о памяти и ментальном здоровье</h3>
+          <p data-i18n="service5_text">Мы — многолетний член Alzheimer's Disease International. Помогаем людям с деменцией и их близким чувствовать заботу, поддержку и безопасность на каждом этапе.</p>
+          <ul class="card__list">
+            <li data-i18n="service5_list1">Уход и сопровождение на дому и в обществе</li>
+            <li data-i18n="service5_list2">Консультирование и поддержка для родственников</li>
+            <li data-i18n="service5_list3">Социальная адаптация и безопасная среда</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="paid-services">
+        <p class="section__eyebrow section__eyebrow--center" data-i18n="services_paid_eyebrow">Дополнительно</p>
+        <h3 class="paid-services__title" data-i18n="services_paid_title">Платные услуги</h3>
+        <p class="paid-services__lead" data-i18n="services_paid_lead">Помимо бесплатных программ, фонд предлагает ряд платных услуг. Точный список и стоимость уточняйте у нас по телефону или через форму заявки ниже.</p>
+        <div class="paid-grid">
+          <div class="paid-card">
+            <div class="card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 8.6 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.2.9-1.1 2.3-2.2 4.3-2.2 3.6 0 5.4 3.6 3.7 7.5C19 16.65 12 21 12 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h4 data-i18n="paid1_title">Профессиональный уход за пожилыми людьми</h4>
+            <p data-i18n="paid1_text">С возрастом близким людям нужна особая забота и внимание, чтобы обеспечить им достойный и тёплый уход. Если работа и личные обязательства не позволяют вам всегда быть рядом с близкими — наши специалисты готовы помочь.</p>
+            <ul class="card__list">
+              <li data-i18n="paid1_list1">Квалифицированные специалисты, которые регулярно проходят обучение</li>
+              <li data-i18n="paid1_list2">Индивидуальные программы ухода, адаптированные под каждого подопечного</li>
+              <li data-i18n="paid1_list3">Полная прозрачность — отчёты о проделанной работе</li>
+              <li data-i18n="paid1_list4">Социальный уход на дому и общение, помощь по хозяйству</li>
+              <li data-i18n="paid1_list5">Мониторинг состояния здоровья</li>
+            </ul>
+            <p class="paid-card__note" data-i18n="paid1_note">Доверьте заботу о близких профессионалам.</p>
+            <span class="paid-card__price" data-i18n="paid1_price">Цена по договорённости</span>
+            <a href="#contacts" class="btn btn--dark paid-card__btn" data-service-key="paid1_title" data-i18n="paid_order_cta">Заказать услугу</a>
+          </div>
+          <div class="paid-card">
+            <div class="card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h4 data-i18n="paid2_title">Дневной центр для пожилых</h4>
+            <p data-i18n="paid2_text">Дружественное пространство для общения, профессиональной поддержки и полезных для здоровья занятий в течение дня.</p>
+            <ul class="card__list">
+              <li data-i18n="paid2_list1">Общение и социализация — тематические клубы и тёплые культурные мероприятия</li>
+              <li data-i18n="paid2_list2">Профессиональная поддержка — социальные работники и психологи, индивидуальные консультации и эмоциональная поддержка</li>
+              <li data-i18n="paid2_list3">Программы для здоровья — упражнения для памяти и внимания, физическая активность и релаксация</li>
+            </ul>
+            <p class="paid-card__note" data-i18n="paid2_note">Обеспечиваем полноценную заботу — социальную, физическую и эмоциональную — в безопасной, дружелюбной и комфортной обстановке, по доступным ценам. Приходите и начните новый этап жизни вместе с нами!</p>
+            <span class="paid-card__price" data-i18n="paid2_price">Цена по договорённости</span>
+            <a href="#contacts" class="btn btn--dark paid-card__btn" data-service-key="paid2_title" data-i18n="paid_order_cta">Заказать услугу</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects" id="projects">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--center" data-i18n="projects_eyebrow">Наши проекты</p>
+      <h2 class="section__title section__title--center" data-i18n="projects_title">Инициативы, которые меняют жизни</h2>
+
+      <div class="projects__grid">
+        <article class="project reveal">
+          <div class="project__media project__media--1">
+            <img src="images/project-cafe.jpg" data-i18n-alt="project1_title" alt="Кафе памяти" onerror="this.parentElement.classList.add('no-photo')">
+          </div>
+          <div class="project__body">
+            <span class="project__tag" data-i18n="project1_tag">С 2016 года</span>
+            <h3 data-i18n="project1_title">Кафе памяти</h3>
+            <p data-i18n="project1_text">Социально-терапевтический проект для людей с деменцией: в уютной атмосфере кафе психолог и волонтёры проводят упражнения на память и внимание, помогая сохранить когнитивные способности и чувство принадлежности к обществу.</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media project__media--2">
+            <img src="images/project-connect.jpg" data-i18n-alt="project2_title" alt="Давай подключимся" onerror="this.parentElement.classList.add('no-photo')">
+          </div>
+          <div class="project__body">
+            <span class="project__tag" data-i18n="project2_tag">С 2020 года</span>
+            <h3 data-i18n="project2_title">Давай подключимся</h3>
+            <p data-i18n="project2_text">540 пожилых и маломобильных подопечных получили смартфоны и научились ими пользоваться, чтобы еженедельно участвовать в онлайн-программах Хэсэда — преодолевая одиночество и оставаясь на связи с близкими.</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media project__media--3">
+            <img src="images/project-warmth.jpg" data-i18n-alt="project3_title" alt="Тепло души" onerror="this.parentElement.classList.add('no-photo')">
+          </div>
+          <div class="project__body">
+            <span class="project__tag" data-i18n="project3_tag">С 2023 года</span>
+            <h3 data-i18n="project3_title">Тепло души</h3>
+            <p data-i18n="project3_text">При поддержке британского фонда WJR активные пожилые люди еженедельно встречаются вне стен Хэсэда — в парках, на экскурсиях и в театре, — самостоятельно организуя досуг и наполняясь теплом общения.</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media project__media--4">
+            <img src="images/project-support.jpg" data-i18n-alt="project4_title" alt="Поддержка родственников и патронажных работников" onerror="this.parentElement.classList.add('no-photo')">
+          </div>
+          <div class="project__body">
+            <span class="project__tag" data-i18n="project4_tag">Для тех, кто заботится</span>
+            <h3 data-i18n="project4_title">Поддержка родственников и патронажных работников</h3>
+            <p data-i18n="project4_text">Групповые консультации психолога помогают родственникам и патронажным работникам справляться с эмоциональной нагрузкой ухода за тяжелобольным близким и беречь собственное здоровье.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container cta-banner__inner">
+      <div>
+        <p class="section__eyebrow" data-i18n="home_help_eyebrow">Поддержите фонд</p>
+        <h2 class="cta-banner__title" data-i18n="home_help_title">Вы можете помочь прямо сейчас</h2>
+        <p class="cta-banner__text" data-i18n="home_help_text">Ваше пожертвование помогает нам продолжать заботиться о пожилых людях и людях с ограниченными возможностями в Молдове.</p>
+      </div>
+      <a href="help.html" class="btn btn--primary" data-i18n="home_help_cta">Как помочь</a>
+    </div>
+  </section>
+
+  <section class="section news-section" id="news">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--center" data-i18n="news_eyebrow">Новости</p>
+      <h2 class="section__title section__title--center" data-i18n="news_title">Последние новости</h2>
+
+      <div class="news-grid" id="newsGrid" data-limit="3">
+        <!-- Карточки новостей рендерятся автоматически из news-data.js -->
+      </div>
+
+      <div class="news-section__footer">
+        <a href="news.html" class="btn btn--ghost btn--dark" data-i18n="news_viewAll">Все новости</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section partners">
+    <div class="container">
+      <p class="section__eyebrow section__eyebrow--center" data-i18n="partners_eyebrow">Партнёры</p>
+      <h2 class="section__title section__title--center" data-i18n="partners_title">Партнёры, которые рядом</h2>
+      <div class="partners__grid">
+        <div class="partner">
+          <img src="images/partner-1.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+        <div class="partner">
+          <img src="images/partner-2.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+        <div class="partner">
+          <img src="images/partner-3.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+        <div class="partner">
+          <img src="images/partner-4.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+        <div class="partner">
+          <img src="images/partner-5.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+        <div class="partner">
+          <img src="images/partner-6.png" alt="" onerror="this.closest('.partner').classList.add('no-logo')">
+          <span class="partner__placeholder" data-i18n="partners_placeholder">Логотип партнёра</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__info reveal">
+        <p class="section__eyebrow" data-i18n="contacts_eyebrow">Контакты</p>
+        <h2 class="section__title" data-i18n="contacts_title">Свяжитесь с нами</h2>
+        <p class="contacts__lead" data-i18n="contacts_lead">Готовы ответить на вопросы о наших услугах и рассказать, как получить
+          поддержку для вас или ваших близких.</p>
+
+        <div class="contact-item">
+          <span class="contact-item__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.4 7-12a7 7 0 10-14 0c0 5.6 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <strong>str. Teilor, nr. 6</strong>
+            <span>mun. Chișinău, MD-2043</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.4 7-12a7 7 0 10-14 0c0 5.6 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <strong>str. Eugen Doga, nr. 5</strong>
+            <span>mun. Chișinău, MD-2005</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h3l2 5-2 1a11 11 0 006 6l1-2 5 2v3a2 2 0 01-2 2C10 22 2 14 2 7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <strong><a href="tel:+37322509672">+373 22 509 672</a></strong>
+            <span><a href="tel:+37369911161">+373 69 911 161</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <strong data-i18n="contact_hours_label">Часы работы</strong>
+            <span data-i18n-html="contact_hours_html">Понедельник – Четверг: 09:00 – 18:00<br>Пятница: 09:00 – 15:30<br>Суббота – Воскресенье: выходные</span>
+          </div>
+        </div>
+
+        <div class="socials">
+          <a href="https://www.facebook.com/share/19EFMkZXtw/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 9h2V6h-2c-2 0-3.5 1.3-3.5 3.5V12H8v3h2.5v6h3v-6H16l.5-3h-3V9.8c0-.5.3-.8.5-.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://www.instagram.com/hesedmoldova/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UC0T0d0EWvaJDmPGFq3rTSFQ" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <h3 data-i18n="form_title">Оставьте заявку</h3>
+        <label>
+          <span data-i18n="form_name_label">Имя</span>
+          <input type="text" name="name" data-i18n-placeholder="form_name_placeholder" placeholder="Ваше имя" required>
+        </label>
+        <label>
+          <span data-i18n="form_phone_label">Телефон</span>
+          <input type="tel" name="phone" placeholder="+373 ..." required>
+        </label>
+        <label>
+          <span data-i18n="form_message_label">Сообщение</span>
+          <textarea name="message" rows="4" data-i18n-placeholder="form_message_placeholder" placeholder="Как мы можем помочь?"></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary btn--block" data-i18n="form_submit">Отправить</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="images/logo.svg" alt="" class="brand__mark-img" onerror="this.closest('.brand__mark').classList.add('no-logo')">
+        <svg class="brand__mark-fallback" viewBox="0 0 48 48" width="28" height="28">
+          <polygon points="24,4 41,34 7,34" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="24,44 7,14 41,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      </span>
+      <div>
+        <strong data-i18n="org_full_name">Фонд Еврейский Благотворительный Центр «Хэсэд Иегуда»</strong>
+        <span>c/f 1009620000996</span>
+      </div>
+    </div>
+
+    <div class="footer__socials">
+      <a href="https://www.facebook.com/share/19EFMkZXtw/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+      <a href="https://www.instagram.com/hesedmoldova/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+      <a href="https://www.youtube.com/channel/UC0T0d0EWvaJDmPGFq3rTSFQ" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+    </div>
+
+    <p class="footer__copy">© <span id="year"></span> Hăsăd Iehuda. <span data-i18n="footer_rights">Все права защищены.</span></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-aria="totop_aria" aria-label="Наверх">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="translations.js"></script>
+<script src="news-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как помочь — Hăsăd Iehuda</title>
+<meta name="description" content="Как поддержать фонд «Хэсэд Иегуда»: банковские реквизиты для пожертвований и другие способы помочь.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contacts">
+      <a href="tel:+37369148411">+373 691 48 411</a>
+      <span class="dot"></span>
+      <a href="mailto:office_hesed@jewish.md">office_hesed@jewish.md</a>
+    </div>
+    <div class="topbar__lang" id="langSwitch">
+      <button type="button" class="lang" data-lang="ru">RU</button>
+      <button type="button" class="lang" data-lang="ro">RO</button>
+      <button type="button" class="lang" data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="images/logo-navy.png" alt="" class="brand__mark-img" onerror="this.closest('.brand__mark').classList.add('no-logo')">
+        <svg class="brand__mark-fallback" viewBox="0 0 48 48" width="34" height="34">
+          <polygon points="24,4 41,34 7,34" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="24,44 7,14 41,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>Hăsăd Iehuda</strong>
+        <small data-i18n="brand_tagline">Centrul Evreiesc de Binefacere</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="index.html#about" class="nav__link" data-i18n="nav_about">О нас</a>
+      <a href="index.html#services" class="nav__link" data-i18n="nav_services">Услуги</a>
+      <a href="index.html#projects" class="nav__link" data-i18n="nav_projects">Проекты</a>
+      <a href="news.html" class="nav__link" data-i18n="nav_news">Новости</a>
+      <a href="help.html" class="nav__link active" data-i18n="nav_help">Как помочь</a>
+      <a href="index.html#contacts" class="nav__link" data-i18n="nav_contacts">Контакты</a>
+    </nav>
+
+    <a href="index.html#contacts" class="btn btn--primary header__cta" data-i18n="header_cta">Связаться</a>
+
+    <button class="burger" id="burger" data-i18n-aria="burger_aria" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about" data-i18n="nav_about">О нас</a>
+  <a href="index.html#services" data-i18n="nav_services">Услуги</a>
+  <a href="index.html#projects" data-i18n="nav_projects">Проекты</a>
+  <a href="news.html" data-i18n="nav_news">Новости</a>
+  <a href="help.html" data-i18n="nav_help">Как помочь</a>
+  <a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a>
+  <a href="index.html#contacts" class="btn btn--primary" data-i18n="header_cta">Связаться</a>
+</div>
+
+<main id="top">
+  <section class="section news-page-hero">
+    <div class="container">
+      <a href="index.html" class="news-back-link" data-i18n="help_back">← На главную</a>
+      <p class="section__eyebrow" data-i18n="help_eyebrow">Как помочь</p>
+      <h1 class="section__title" data-i18n="help_pageTitle">Поддержите фонд</h1>
+      <p class="news-page-lead" data-i18n="help_pageLead">Ваша поддержка помогает нам продолжать заботиться о пожилых людях и людях с ограниченными возможностями в Молдове. Вот как можно помочь.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container help-grid">
+      <div class="help-card reveal">
+        <h2 data-i18n="help_bank_title">Банковские реквизиты</h2>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_beneficiary">Получатель</span>
+          <span class="help-field__value">Fundația Centrul Evreiesc de Binefacere „Hăsăd Iehuda”</span>
+        </div>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_bank">Банк</span>
+          <span class="help-field__value">«OTP Bank» SA</span>
+        </div>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_iban">IBAN</span>
+          <span class="help-field__value">MD61MO2224ASV51638447100 (lei)</span>
+        </div>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_swift">SWIFT/BIC</span>
+          <span class="help-field__value">MOBBMD22</span>
+        </div>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_fiscal">Фискальный код</span>
+          <span class="help-field__value">1009620000996</span>
+        </div>
+        <div class="help-field">
+          <span class="help-field__label" data-i18n="help_field_purpose">Назначение платежа</span>
+          <span class="help-field__value" data-i18n="help_purpose_value">Благотворительное пожертвование</span>
+        </div>
+      </div>
+
+      <div class="help-side reveal">
+        <h2 data-i18n="help_other_title">Другие способы помочь</h2>
+        <div class="help-ways">
+          <div class="help-way">
+            <h3 data-i18n="help_way1_title">Стать волонтёром</h3>
+            <p data-i18n="help_way1_text">Подарите своё время и умения тем, кому они нужны.</p>
+          </div>
+          <div class="help-way">
+            <h3 data-i18n="help_way2_title">Сделать пожертвование</h3>
+            <p data-i18n="help_way2_text">Поддержите наши социальные программы финансово.</p>
+          </div>
+          <div class="help-way">
+            <h3 data-i18n="help_way3_title">Стать партнёром</h3>
+            <p data-i18n="help_way3_text">Сотрудничайте с нами как организация или компания.</p>
+          </div>
+          <div class="help-way">
+            <h3 data-i18n="help_way4_title">Поддержать проект</h3>
+            <p data-i18n="help_way4_text">Выберите конкретный проект, который откликается вам больше всего.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <img src="images/logo.svg" alt="" class="brand__mark-img" onerror="this.closest('.brand__mark').classList.add('no-logo')">
+        <svg class="brand__mark-fallback" viewBox="0 0 48 48" width="28" height="28">
+          <polygon points="24,4 41,34 7,34" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="24,44 7,14 41,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      </span>
+      <div>
+        <strong data-i18n="org_full_name">Фонд Еврейский Благотворительный Центр «Хэсэд Иегуда»</strong>
+        <span>c/f 1009620000996</span>
+      </div>
+    </div>
+
+    <div class="footer__socials">
+      <a href="https://www.facebook.com/share/19EFMkZXtw/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+      <a href="https://www.instagram.com/hesedmoldova" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+      <a href="https://www.youtube.com/channel/UC0T0d0EWvaJDmPGFq3rTSFQ" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+    </div>
+
+    <p class="footer__copy">© <span id="year"></span> Hăsăd Iehuda. <span data-i18n="footer_rights">Все права защищены.</span></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-aria="totop_aria" aria-label="Наверх">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="translations.js"></script>
+<script src="news-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
