@@ -128,7 +128,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "DJULA Eleonora",
-    role: "Asistent social",
+    role: "Lucrător social",
     phone: "+373 60 101 089",
     email: "patronage1_hesed@jewish.md",
     room: "318",
@@ -136,7 +136,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "ȘIMCO Alla",
-    role: "Asistent social",
+    role: "Lucrător social",
     phone: "+373 60 101 086",
     email: "patronage_hesed@jewish.md",
     room: "318",
@@ -144,7 +144,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "DOHOTARU Natalia",
-    role: "Lucrător social",
+    role: "Asistent social",
     phone: "+373 60 101 087",
     email: "curator_hesed@jewish.md",
     room: "318",
@@ -152,7 +152,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "GRICEANAIA Cristina",
-    role: "Lucrător social",
+    role: "Asistent social",
     phone: "+373 60 101 083",
     email: "curator2_hesed@jewish.md",
     room: "318",
@@ -160,7 +160,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "CAPSÂZ Nadejda",
-    role: "Lucrător social",
+    role: "Asistent social",
     phone: "+373 68 039 080",
     email: "сurator1_hesed@jewish.md",
     room: "318",
@@ -168,7 +168,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "HITROVA Elena",
-    role: "Lucrător social",
+    role: "Asistent social",
     phone: "+373 60 101 082",
     email: "curator2_hesed@jewish.md",
     room: "318",
@@ -215,7 +215,7 @@ const TEAM_MEMBERS = [
     office: 3
   },
   {
-    name: "PANEA Nicolai",
+    name: "MACOVEI Igor",
     role: "Șofer",
     phone: "+373 60 102 513",
     office: 3
